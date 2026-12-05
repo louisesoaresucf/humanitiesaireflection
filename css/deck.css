@@ -1,0 +1,135 @@
+/* Illuminated Deck — page chrome around the p5 canvas.
+   Colours and type follow Game of Books (Cinzel + EB Garamond, parchment and candlelit violet). */
+
+@font-face { font-family: "Cinzel"; src: url("../fonts/Cinzel.woff") format("woff"); font-weight: 400 900; font-display: block; }
+@font-face { font-family: "Cinzel Decorative"; src: url("../fonts/CinzelDecorative-Bold.woff") format("woff"); font-weight: 700; font-display: block; }
+@font-face { font-family: "EB Garamond"; src: url("../fonts/EBGaramond.woff") format("woff"); font-weight: 400 800; font-style: normal; font-display: block; }
+@font-face { font-family: "EB Garamond"; src: url("../fonts/EBGaramond-Italic.woff") format("woff"); font-weight: 400 800; font-style: italic; font-display: block; }
+
+:root {
+  --night: #0d0b12;
+  --surface: #211c2b;
+  --ink: #efe6d6;
+  --soft: #b5a891;
+  --accent: #e0a458;
+  --gold: #d6b26a;
+  --line: #3a3247;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+body { font-family: "EB Garamond", Georgia, serif; color: var(--ink); }
+
+#stage { position: fixed; inset: 0; touch-action: pan-y; }
+#stage canvas { display: block; }
+
+/* invisible preload so the fonts are fetched before the canvas needs them */
+body::before {
+  content: "Aa"; position: absolute; left: -9999px;
+  font-family: "Cinzel", "Cinzel Decorative", "EB Garamond";
+}
+
+.hud {
+  position: fixed; right: 18px; bottom: 16px;
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 10px;
+  background: rgba(21, 18, 28, 0.72);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  transition: opacity 0.6s ease;
+  opacity: 0;
+}
+body.ready .hud { opacity: 1; }
+body.ready.idle .hud, body.ready.idle .nowplaying {
+  position: fixed; left: 50%; top: 18px; transform: translate(-50%, -8px);
+  font: italic 1.1rem "EB Garamond", Georgia, serif; color: var(--gold);
+  background: rgba(21, 18, 28, 0.78); border: 1px solid var(--line); border-radius: 999px;
+  padding: 6px 18px; opacity: 0; pointer-events: none;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.nowplaying.show { opacity: 1; transform: translate(-50%, 0); }
+
+.progress { opacity: 0; }
+.hud button {
+  font: 600 18px/1 "Cinzel", Georgia, serif;
+  color: var(--gold);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  width: 36px; height: 36px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, transform 0.15s;
+}
+.hud button:hover { border-color: var(--gold); transform: translateY(-1px); }
+.hud button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hud button.on { color: var(--night); background: var(--gold); }
+.hud .count { font: 600 14px "Cinzel", serif; letter-spacing: 0.08em; color: var(--soft); min-width: 64px; text-align: center; }
+.hud .sep { width: 1px; height: 22px; background: var(--line); margin: 0 4px; }
+
+.nowplaying {
+  position: fixed; left: 50%; top: 18px; transform: translate(-50%, -8px);
+  font: italic 1.1rem "EB Garamond", Georgia, serif; color: var(--gold);
+  background: rgba(21, 18, 28, 0.78); border: 1px solid var(--line); border-radius: 999px;
+  padding: 6px 18px; opacity: 0; pointer-events: none;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.nowplaying.show { opacity: 1; transform: translate(-50%, 0); }
+
+.progress {
+  position: fixed; left: 50%; bottom: 8px; transform: translateX(-50%);
+  display: flex; gap: 2px;
+  transition: opacity 0.6s ease; opacity: 0;
+}
+body.ready .nowplaying {
+  position: fixed; left: 50%; top: 18px; transform: translate(-50%, -8px);
+  font: italic 1.1rem "EB Garamond", Georgia, serif; color: var(--gold);
+  background: rgba(21, 18, 28, 0.78); border: 1px solid var(--line); border-radius: 999px;
+  padding: 6px 18px; opacity: 0; pointer-events: none;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.nowplaying.show { opacity: 1; transform: translate(-50%, 0); }
+
+.progress { opacity: 0.85; }
+.progress .pip {
+  width: 16px; height: 16px; padding: 0; border: 0; background: transparent; cursor: pointer; position: relative;
+}
+.progress .pip::after {
+  content: ""; position: absolute; left: 4px; top: 4px; width: 7px; height: 7px;
+  transform: rotate(45deg); background: var(--line); transition: background 0.3s, transform 0.3s;
+}
+.progress .pip.past::after { background: #7a6740; }
+.progress .pip.on::after { background: var(--gold); transform: rotate(45deg) scale(1.5); }
+.progress .pip:focus-visible { outline: 2px solid var(--accent); }
+
+.panel {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  max-width: min(720px, 92vw);
+  background: rgba(33, 28, 43, 0.96);
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+  padding: 18px 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  font-size: 1.15rem; line-height: 1.5;
+}
+.panel h2 { font: 700 1rem "Cinzel", serif; letter-spacing: 0.08em; color: var(--gold); margin: 0 0 8px; }
+.notes { bottom: 70px; }
+.help { top: 10vh; }
+.help dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; margin: 0 0 10px; }
+.help dt { font-family: "Cinzel", serif; color: var(--accent); }
+.help dd { margin: 0; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.noscript { color: var(--ink); text-align: center; margin-top: 40vh; font-size: 1.4rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* Embedded games (js/engine/custom.js) */
+.embed-frame {
+  position: fixed; border: 0; margin: 0; padding: 0;
+  transform-origin: 0 0; background: #1b1622;
+  z-index: 2; transition: opacity 0.6s ease;
+}
+.hud, .progress, .nowplaying, .panel { z-index: 5; }

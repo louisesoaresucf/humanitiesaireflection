@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI and Writing</title>
+  <meta name="description" content="An animated slide deck.">
+  <link rel="stylesheet" href="css/deck.css">
+</head>
+<body>
+  <!-- The canvas is mounted here by p5. -->
+  <div id="stage"></div>
+
+  <!-- Controls (they fade away when the pointer rests). -->
+  <nav id="hud" class="hud" aria-label="Slide controls">
+    <button id="prev" type="button" aria-label="Previous slide">‹</button>
+    <span id="count" class="count" aria-live="off">1 / 1</span>
+    <button id="next" type="button" aria-label="Next slide">›</button>
+    <span class="sep" aria-hidden="true"></span>
+    <button id="sound" type="button" aria-pressed="false" aria-label="Turn music on">♪</button>
+    <button id="tod" type="button" aria-label="Time of day">☀</button>
+    <button id="full" type="button" aria-label="Full screen">⛶</button>
+    <button id="help" type="button" aria-label="Keyboard shortcuts">?</button>
+  </nav>
+  <div id="progress" class="progress" aria-label="Slides"></div>
+  <div id="nowplaying" class="nowplaying" aria-live="polite"></div>
+
+  <aside id="notes" class="panel notes" hidden>
+    <h2>Speaker notes</h2>
+    <p class="body"></p>
+  </aside>
+
+  <aside id="helpbox" class="panel help" hidden>
+    <h2>Keys</h2>
+    <dl>
+      <dt>→ Space Enter</dt><dd>next (reveals the next item first)</dd>
+      <dt>← Backspace</dt><dd>previous</dd>
+      <dt>1–9</dt><dd>choose an answer</dd>
+      <dt>M</dt><dd>music on / off (an original piece for the time of day)</dd>
+      <dt>T</dt><dd>time of day: follow your clock, or fix dawn, day, dusk or night</dd>
+      <dt>F</dt><dd>full screen</dd>
+      <dt>N</dt><dd>speaker notes</dd>
+      <dt>Home / End</dt><dd>first / last slide</dd>
+    </dl>
+    <p>Swipe on touch screens. Click seals, cards, waypoints and candles.</p>
+  </aside>
+
+  <!-- Screen readers get each slide's text here. -->
+  <div id="sr" class="sr-only" aria-live="polite"></div>
+
+  <noscript><p class="noscript">This presentation needs JavaScript to run.</p></noscript>
+
+  <script src="js/lib/p5.min.js"></script>
+  <script src="js/slides.js"></script>
+  <script src="js/engine/core.js"></script>
+  <script src="js/engine/sky.js"></script>
+  <script src="js/engine/text.js"></script>
+  <script src="js/engine/ornaments.js"></script>
+  <script src="js/engine/scenes.js"></script>
+  <script src="js/engine/layouts.js"></script>
+  <script src="js/engine/custom.js"></script>
+  <script src="js/engine/heroine.js"></script>
+  <script src="js/engine/audio.js"></script>
+</body>
+</html>

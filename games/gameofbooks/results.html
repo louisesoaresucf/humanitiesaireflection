@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Your Reading List · Game of Books</title>
+  <meta name="description" content="Five fantasy novels pulled from the stacks and matched to your favourite literary tropes.">
+  <meta name="theme-color" content="#14100c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Cutive+Mono&family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&display=swap">
+  <link rel="stylesheet" href="css/styles.css?v=20261101-5">
+</head>
+<body>
+  <main class="wrap">
+    <header class="masthead">
+      <h1><a href="./">Game of Books</a></h1>
+      <p class="skytime" id="skytime"></p>
+      <div class="music" role="group" aria-label="Music">
+        <button class="mbtn" id="musicBtn" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="musicLbl">Play music</span></button>
+        <label class="volume">Volume<input type="range" id="vol" min="0" max="100" value="45"></label>
+        <p class="mnow" id="musicNow" aria-live="polite"></p>
+      </div>
+    </header>
+
+    <h2 class="panel-h">Your Reading List</h2>
+    <p class="intro-line">Five volumes pulled from the stacks for you. Open a book to draw out its library card.</p>
+    <ul class="tastes" id="tropes"><li class="k">Your tropes</li></ul>
+
+    <p id="status" class="status" aria-live="polite">Searching the stacks…</p>
+    <div class="bookcase" id="case" hidden></div>
+    <p class="all-row"><button id="open-all" class="btn violet" type="button" hidden>Draw out every card</button></p>
+    <ol id="books" class="recs"></ol>
+
+    <div class="actions">
+      <a class="btn crimson" href="./">Play again</a>
+      <button id="share" class="btn teal" type="button">Copy link to this list</button>
+    </div>
+  </main>
+
+  <footer class="site">
+    Volumes from Wikipedia's <a href="https://en.wikipedia.org/wiki/List_of_fantasy_novels">List of fantasy novels</a>.
+  </footer>
+
+  <script src="js/quiz.js?v=20261101-5"></script>
+  <script src="js/room.js?v=20261101-5"></script>
+  <script src="js/music.js?v=20261101-5"></script>
+  <script src="js/results.js?v=20261101-5"></script>
+</body>
+</html>
